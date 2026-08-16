@@ -1,0 +1,174 @@
+/* WA Chat Extractor — popup (RTL, ألوان واتساب) */
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --wa-green: #25d366;
+  --wa-teal: #075e54;
+  --wa-dark: #128c7e;
+  --bg: #f0f2f5;
+  --card: #ffffff;
+  --text: #1b2327;
+  --muted: #6b7a83;
+  --danger: #e03131;
+  --ok: #2f9e44;
+  --border: #dfe4e8;
+}
+
+body {
+  width: 340px;
+  font-family: "Segoe UI", Tahoma, "Noto Kufi Arabic", system-ui, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  font-size: 13.5px;
+}
+
+.hidden { display: none !important; }
+.muted { color: var(--muted); }
+.small { font-size: 12px; }
+
+/* ---------- الترويسة ---------- */
+.app-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 14px;
+  background: linear-gradient(135deg, var(--wa-teal), var(--wa-dark));
+  color: #fff;
+}
+.brand { display: flex; align-items: center; gap: 10px; }
+.logo { font-size: 22px; }
+.app-header h1 { font-size: 14.5px; font-weight: 600; }
+.status-line { font-size: 11.5px; opacity: 0.85; margin-top: 2px; }
+
+.dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
+.dot-on { background: #7bed9f; box-shadow: 0 0 6px #7bed9f; }
+.dot-off { background: #ff7675; }
+.dot-busy { background: #ffd166; box-shadow: 0 0 6px #ffd166; }
+
+/* ---------- البطاقات والكتل ---------- */
+main { padding: 10px 12px; }
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 12px;
+  margin-bottom: 10px;
+}
+.card-ok { border-color: #b2f2bb; background: #ebfbee; }
+.card-err { border-color: #ffc9c9; background: #fff5f5; }
+#errorCard { background: #fff5f5; border-color: #ffc9c9; }
+
+.block {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 10px 12px;
+  margin-bottom: 10px;
+}
+.block-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 6px;
+  font-weight: 600;
+  font-size: 12.5px;
+}
+
+/* ---------- الإدخال والقائمة ---------- */
+input[type="text"],
+input[type="number"] {
+  width: 100%;
+  padding: 8px 10px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font-size: 13px;
+  font-family: inherit;
+  background: #fbfcfd;
+  outline: none;
+}
+input:focus { border-color: var(--wa-green); }
+input[type="number"] { max-width: 130px; }
+
+.chat-list {
+  list-style: none;
+  max-height: 170px;
+  overflow-y: auto;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  margin-top: 8px;
+  background: #fbfcfd;
+}
+.chat-list .hint { padding: 14px 12px; text-align: center; color: var(--muted); }
+.chat-item {
+  padding: 8px 12px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border-bottom: 1px solid #edf1f4;
+}
+.chat-item:last-child { border-bottom: none; }
+.chat-item:hover { background: #f0f7f1; }
+.chat-item.selected { background: #e4f7ea; font-weight: 600; }
+.chat-item .tick { visibility: hidden; color: var(--wa-dark); }
+.chat-item.selected .tick { visibility: visible; }
+
+/* ---------- الأزرار ---------- */
+.btn {
+  display: inline-block;
+  border: none;
+  border-radius: 8px;
+  padding: 9px 14px;
+  font-size: 13px;
+  font-family: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  transition: filter 0.15s, opacity 0.15s;
+}
+.btn:hover { filter: brightness(0.96); }
+.btn:disabled { opacity: 0.55; cursor: not-allowed; }
+.btn-block { display: block; width: 100%; margin-top: 8px; }
+
+.btn-primary { background: var(--wa-green); color: #06341d; }
+.btn-secondary { background: #e9eef1; color: var(--text); }
+.btn-danger { background: var(--danger); color: #fff; }
+
+.btn-link {
+  background: none;
+  border: none;
+  color: var(--wa-dark);
+  font-size: 12px;
+  font-family: inherit;
+  cursor: pointer;
+  padding: 0;
+}
+.btn-link:hover { text-decoration: underline; }
+
+.actions { margin-bottom: 10px; }
+
+/* ---------- التقدم ---------- */
+.progress-wrap { margin-bottom: 10px; }
+.progress-bar {
+  height: 8px;
+  border-radius: 6px;
+  background: #e2e8ec;
+  overflow: hidden;
+}
+.progress-fill {
+  height: 100%;
+  width: 0%;
+  border-radius: 6px;
+  background: linear-gradient(90deg, var(--wa-green), var(--wa-dark));
+  transition: width 0.3s;
+}
+#progressText { margin-top: 6px; text-align: center; }
+
+/* ---------- التذييل ---------- */
+.app-footer {
+  text-align: center;
+  padding: 8px;
+  font-size: 11px;
+  color: var(--muted);
+}

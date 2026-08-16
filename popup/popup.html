@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <title>مستخرج محادثات واتساب</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <header class="app-header">
+    <div class="brand">
+      <span class="logo">💬</span>
+      <div>
+        <h1>مستخرج المحادثات</h1>
+        <p id="statusLine" class="status-line">جارٍ الاتصال…</p>
+      </div>
+    </div>
+    <span id="statusDot" class="dot dot-off" title="حالة الاتصال"></span>
+  </header>
+
+  <!-- شاشة الخطأ (ليس واتساب / الصفحة بحاجة تحديث) -->
+  <section id="errorCard" class="card hidden">
+    <p id="errorText"></p>
+    <button id="retryBtn" class="btn btn-secondary">إعادة المحاولة</button>
+  </section>
+
+  <!-- الواجهة الرئيسية -->
+  <main id="mainUi" class="hidden">
+    <!-- اختيار المحادثة -->
+    <div class="block">
+      <div class="block-head">
+        <label for="chatSearch">اختر المحادثة</label>
+        <button id="refreshBtn" class="btn-link" title="إعادة قراءة قائمة المحادثات">🔄 تحديث</button>
+      </div>
+      <input id="chatSearch" type="text" placeholder="🔍 ابحث في محادثاتك…" autocomplete="off" />
+      <ul id="chatList" class="chat-list" role="listbox">
+        <li class="hint" id="chatListHint">جارٍ قراءة المحادثات الحالية…</li>
+      </ul>
+      <button id="currentChatBtn" class="btn btn-secondary btn-block">
+        ⚡ استخدم المحادثة المفتوحة حالياً <span id="currentChatName" class="muted"></span>
+      </button>
+    </div>
+
+    <!-- الإعدادات -->
+    <div class="block">
+      <div class="block-head">
+        <label for="capInput">الحد الأقصى للرسائل</label>
+        <span class="muted small">(سقف أمان)</span>
+      </div>
+      <input id="capInput" type="number" min="100" max="100000" step="100" value="10000" />
+    </div>
+
+    <!-- التشغيل -->
+    <div class="actions">
+      <button id="extractBtn" class="btn btn-primary btn-block">⬇️ استخرج JSON + Markdown</button>
+      <button id="stopBtn" class="btn btn-danger btn-block hidden">⏹️ إيقاف</button>
+    </div>
+
+    <!-- التقدم -->
+    <div id="progressWrap" class="progress-wrap hidden">
+      <div class="progress-bar"><div id="progressFill" class="progress-fill"></div></div>
+      <p id="progressText" class="small muted">…</p>
+    </div>
+
+    <!-- النتيجة -->
+    <div id="resultCard" class="card card-ok hidden">
+      <p id="resultText"></p>
+      <p class="small muted">📁 الملفات في مجلد التنزيلات: <code>chat-extractor/</code></p>
+    </div>
+  </main>
+
+  <footer class="app-footer">
+    🔒 معالجة محلية 100% — لا يغادر أي شيء جهازك
+  </footer>
+
+  <script src="popup.js"></script>
+</body>
+</html>

@@ -1,0 +1,32 @@
+{
+  "manifest_version": 3,
+  "name": "WA Chat Extractor — مستخرج محادثات واتساب",
+  "version": "1.0.4",
+  "description": "استخرج محادثة واتساب (شخص أو مجموعة) كاملة إلى JSON و Markdown — معالجة محلية 100% بدون أي خوادم.",
+  "permissions": ["tabs", "scripting", "downloads"],
+  "host_permissions": ["*://web.whatsapp.com/*"],
+  "background": {
+    "service_worker": "background/background.js"
+  },
+  "action": {
+    "default_popup": "popup/popup.html",
+    "default_title": "مستخرج محادثات واتساب",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": ["*://web.whatsapp.com/*"],
+      "js": ["content/pure.js", "content/content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  }
+}
